@@ -1,2 +1,11 @@
 # Context management & reliability (provisional) – Q&A
 
+### Q: How do Skills load progressively, and how are they uploaded and attached through the API?
+**A:** *Progressive loading* (docs term: "progressive disclosure") has three levels: (1) at startup only each Skill's `name` and `description` from the SKILL.md frontmatter load (~100 tokens per Skill); (2) when Claude decides a Skill is relevant, the SKILL.md body loads (under ~5k tokens); (3) bundled files load only as needed, and scripts "run through bash, and only their output enters context." Claude decides: the description is "what Claude matches your request against when determining whether to trigger the Skill."
+*Upload and attach:* custom Skills are uploaded once via the Skills API (`/v1/skills`; SDK `client.skills.create`), then attached per request as a list in `container.skills`, each entry with `type` (`anthropic` or `custom`), `skill_id`, optional `version`. Up to 20 Skills per request, so they can be layered. "Using Skills through the API requires the code execution tool, whose container Skills run in," so include it in `tools` in every request that attaches a Skill.
+**Why / trap:** Progressive loading keeps context small: many Skills can be installed because only ~100 tokens each sit in context until one is used. Trap: thinking the whole Skill is always in context, or that your code chooses when a Skill fires. Anthropic-provided Skills (pptx, xlsx, docx, pdf) are attached by ID with the same request shape, no upload needed.
+Not confirmed verbatim: exact upload call details (`client.skills.create` with a files argument) came from a summarized part of the guide; the create-endpoint reference page wasn't read. Also: the docs give no reason for the code-execution requirement beyond "Skills run in its container."
+**Confidence:** verified (upload details noted above) · **Source:** https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview ; https://platform.claude.com/docs/en/build-with-claude/skills-guide
+**Tags:** #skills #progressive-disclosure #context #container-skills #code-execution · **Added:** 2026-12-14 · **Verified:** 2026-12-14
+**See also:** notes/04-tools-and-mcp/qa.md (tools vs skills)
+
