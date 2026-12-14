@@ -13,17 +13,18 @@
 - What's the difference between an agentic loop and a multi-agent orchestrator? (notes/01-agentic-architecture/qa.md)
 ### #client-tools
 - Why are there example questions in the messages of the server-tool example (web search + code execution)? (notes/04-tools-and-mcp/qa.md)
-### #code-execution
-- Why are there example questions in the messages of the server-tool example (web search + code execution)? (notes/04-tools-and-mcp/qa.md)
 ### #orchestration
 - What's the difference between an agentic loop and a multi-agent orchestrator? (notes/01-agentic-architecture/qa.md)
+### #pause-turn
+- Why are there example questions in the messages of the server-tool example (web search + code execution)? (notes/04-tools-and-mcp/qa.md)
 ### #server-tools
 - Why are there example questions in the messages of the server-tool example (web search + code execution)? (notes/04-tools-and-mcp/qa.md)
 ### #stop-reason
 - What's the difference between an agentic loop and a multi-agent orchestrator? (notes/01-agentic-architecture/qa.md)
+- Why are there example questions in the messages of the server-tool example (web search + code execution)? (notes/04-tools-and-mcp/qa.md)
 ### #subagents
 - What's the difference between an agentic loop and a multi-agent orchestrator? (notes/01-agentic-architecture/qa.md)
 ### #tool-use
 - Why are there example questions in the messages of the server-tool example (web search + code execution)? (notes/04-tools-and-mcp/qa.md)
-### #web-search
-- Why are there example questions in the messages of the server-tool example (web search + code execution)? (notes/04-tools-and-mcp/qa.md)
+### #workflows-vs-agents
+- What's the difference between an agentic loop and a multi-agent orchestrator? (notes/01-agentic-architecture/qa.md)
