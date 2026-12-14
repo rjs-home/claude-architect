@@ -12,3 +12,10 @@
 **Tags:** #server-tools #client-tools #tool-use #pause-turn #stop-reason · **Added:** 2026-12-14 · **Verified:** 2026-12-14
 **See also:** labs/02-agent-loop
 
+### Q: Who picks the prompt in the server-tool example, and who decides whether a tool gets used?
+**A:** The doc author chose the two example questions so the demo visibly shows each tool working. At run time, **Claude decides** whether to use a tool. The developer only supplies the menu of tools (`tools`) and, optionally, a rule (`tool_choice`) that limits Claude's freedom.
+**Why / trap:** `tool_choice` options: `auto` ("allows Claude to determine whether to call any provided tools"; the default when tools are provided), `any` (must use one of the tools, developer doesn't pick which), `tool` (must use one named tool), `none` (no tools). Tool descriptions are "by far the most important factor in tool performance"; they should say what the tool does and when it should and shouldn't be used. The page does not state outright that "the user's request" drives the choice (only implies it via an example). Caveat: per the page, `any` and `tool` return an error on some newer models (Fable 5.2, Mythos 5.2, Opus 5.5, Sonnet 5.5, Fable 5.1, Mythos 5.1) and with manual extended thinking; the page recommends strict tool use or structured outputs there. That list was summarized, not verbatim. Trap: thinking the developer's code chooses the tool.
+**Confidence:** verified · **Source:** https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools
+**Tags:** #tool-choice #tool-use #server-tools #tool-descriptions · **Added:** 2026-12-14 · **Verified:** 2026-12-14
+**See also:** labs/01-structured-output (uses forced tool_choice; Haiku 5.5 isn't in the restricted list, but I haven't run it to confirm)
+
