@@ -3,7 +3,7 @@
 - **01-agentic-architecture**: 1 questions
 - **02-claude-code**: 0 questions
 - **03-prompting-structured-output**: 0 questions
-- **04-tools-and-mcp**: 2 questions
+- **04-tools-and-mcp**: 3 questions
 - **05-context-and-reliability**: 0 questions
 - **notes**: 0 questions
 
@@ -13,6 +13,8 @@
 - What's the difference between an agentic loop and a multi-agent orchestrator? (notes/01-agentic-architecture/qa.md)
 ### #client-tools
 - Why are there example questions in the messages of the server-tool example (web search + code execution)? (notes/04-tools-and-mcp/qa.md)
+### #mcp
+- Who writes the tools and the tool descriptions? Is it required when setting up? (notes/04-tools-and-mcp/qa.md)
 ### #orchestration
 - What's the difference between an agentic loop and a multi-agent orchestrator? (notes/01-agentic-architecture/qa.md)
 ### #pause-turn
@@ -27,10 +29,15 @@
 - What's the difference between an agentic loop and a multi-agent orchestrator? (notes/01-agentic-architecture/qa.md)
 ### #tool-choice
 - Who picks the prompt in the server-tool example, and who decides whether a tool gets used? (notes/04-tools-and-mcp/qa.md)
+### #tool-definitions
+- Who writes the tools and the tool descriptions? Is it required when setting up? (notes/04-tools-and-mcp/qa.md)
 ### #tool-descriptions
 - Who picks the prompt in the server-tool example, and who decides whether a tool gets used? (notes/04-tools-and-mcp/qa.md)
+- Who writes the tools and the tool descriptions? Is it required when setting up? (notes/04-tools-and-mcp/qa.md)
 ### #tool-use
 - Why are there example questions in the messages of the server-tool example (web search + code execution)? (notes/04-tools-and-mcp/qa.md)
 - Who picks the prompt in the server-tool example, and who decides whether a tool gets used? (notes/04-tools-and-mcp/qa.md)
+### #user-defined-tools
+- Who writes the tools and the tool descriptions? Is it required when setting up? (notes/04-tools-and-mcp/qa.md)
 ### #workflows-vs-agents
 - What's the difference between an agentic loop and a multi-agent orchestrator? (notes/01-agentic-architecture/qa.md)

@@ -19,3 +19,12 @@
 **Tags:** #tool-choice #tool-use #server-tools #tool-descriptions · **Added:** 2026-12-14 · **Verified:** 2026-12-14
 **See also:** labs/01-structured-output (uses forced tool_choice; Haiku 5.5 isn't in the restricted list, but I haven't run it to confirm)
 
+### Q: Who writes the tools and the tool descriptions? Is it required when setting up?
+**A:** It depends on the kind of tool. Tools are optional: with no `tools` supplied, Claude can't call any (`tool_choice` defaults to `none`; `auto` is the default once tools are provided).
+- **User-defined tools:** the developer writes all of it: `name`, `description` ("what the tool does, when it should be used, and how it behaves"), and `input_schema` (JSON Schema), and also writes the code that runs the tool (client tool).
+- **Anthropic-defined tools** (`bash`, `text_editor`, `web_search`, `code_execution`...): the developer declares only a date-versioned `type` (plus `name` for server tools). Anthropic's definition supplies the rest. (The "no description needed" part is inferred; docs say tools are "declared by a date-versioned `type`". Fields of `web_search` and others not checked.) Client ones (bash, text_editor) you still run yourself; server ones Anthropic runs.
+- **MCP servers:** the server's author defines the tools, descriptions, and schemas. The developer configures the connection (`mcp_servers`) and an `mcp_toolset` choosing which tools to enable. "An MCP server can change its tools at any time." Optional pinning copies the server's tool list; it isn't authoring.
+**Why / trap:** Clear descriptions matter most for tools you write or build into an MCP server. Trap: thinking you must hand-write every tool; or that tools are mandatory. MCP connector limits (verbatim): only tool calls supported; local STDIO servers can't be connected directly.
+**Confidence:** verified (Anthropic-defined-tool detail partly inferred, noted above) · **Source:** https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools ; https://platform.claude.com/docs/en/agents-and-tools/mcp-connector ; https://modelcontextprotocol.io/docs/getting-started/intro
+**Tags:** #tool-definitions #tool-descriptions #mcp #user-defined-tools · **Added:** 2026-12-14 · **Verified:** 2026-12-14
+
